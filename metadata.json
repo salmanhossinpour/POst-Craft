@@ -1,0 +1,6 @@
+{
+  "name": "پست‌کرفت | PostCraft",
+  "description": "سامانه طراحی، کرفت و ساخت پست‌های اسلایدی شبکه‌های اجتماعی اینستاگرام، لینکدین و توییتر با هوش مصنوعی و قالب‌های آماده",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
