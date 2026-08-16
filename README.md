@@ -12,7 +12,7 @@
 [![Express](https://img.shields.io/badge/Express-4.21-000000?style=for-the-badge&logo=express&logoColor=white)](https://expressjs.com/)
 [![Gemini AI](https://img.shields.io/badge/Google_Gemini-2.5_Flash-8e75ff?style=for-the-badge&logo=google&logoColor=white)](https://ai.google.dev/)
 [![Database](https://img.shields.io/badge/NeDB-Embedded_NoSQL-00ed64?style=for-the-badge&logo=databricks&logoColor=white)](https://github.com/louischatriot/nedb)
-<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/940f8136-6b43-4427-9c86-23f64eff5fa3" />
+
 
 
 [ویژگی‌های کلیدی](#-ویژگی‌های-کلیدی) •
