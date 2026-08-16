@@ -2,7 +2,7 @@
 
 <div align="center">
 
-![PostCraft Banner](https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=1200&auto=format&fit=crop)
+
 
 **سامانه جامع و هوشمند طراحی و ساخت پست‌های اسلایدی، کروسل (Carousel) و تصاویر شبکه‌های اجتماعی (اینستاگرام، لینکدین و توییتر)**
 
