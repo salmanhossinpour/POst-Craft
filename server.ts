@@ -175,9 +175,16 @@ async function startServer() {
       res.json(generated);
     } catch (err: any) {
       console.error('AI generation failed:', err);
+      let message = err.message || 'خطا در تولید اسلایدها با هوش مصنوعی';
+      if (typeof message === 'string' && message.startsWith('{')) {
+        try {
+          const parsed = JSON.parse(message);
+          message = parsed.error?.message || parsed.message || message;
+        } catch (e) {}
+      }
       res.status(500).json({
         error: 'Failed to generate carousel with AI',
-        details: err.message,
+        details: message,
       });
     }
   });
@@ -196,9 +203,16 @@ async function startServer() {
       res.json(enhanced);
     } catch (err: any) {
       console.error('Slide enhancement failed:', err);
+      let message = err.message || 'خطا در ویرایش اسلاید با هوش مصنوعی';
+      if (typeof message === 'string' && message.startsWith('{')) {
+        try {
+          const parsed = JSON.parse(message);
+          message = parsed.error?.message || parsed.message || message;
+        } catch (e) {}
+      }
       res.status(500).json({
         error: 'Failed to enhance slide',
-        details: err.message,
+        details: message,
       });
     }
   });

@@ -197,14 +197,29 @@ export interface AISettings {
   temperature?: number;
 }
 
+export type ContentArchetype = 
+  | 'auto' 
+  | 'educational' 
+  | 'product' 
+  | 'comparison' 
+  | 'quote' 
+  | 'stats' 
+  | 'testimonial' 
+  | 'storytelling' 
+  | 'custom';
+
 export interface AIGenerateRequest {
   topic: string;
-  tone: 'professional' | 'educational' | 'engaging' | 'sales' | 'storytelling' | 'minimal';
+  archetype?: ContentArchetype;
+  tone: 'professional' | 'educational' | 'engaging' | 'sales' | 'storytelling' | 'minimal' | 'casual' | 'humorous' | 'custom' | string;
+  customTone?: string;
+  customInstructions?: string;
   targetAudience?: string;
   slideCount: number;
   platform: Platform;
   language: 'fa' | 'en';
   preferredLayouts?: SlideLayoutType[];
+  allowedLayouts?: SlideLayoutType[];
   brandName?: string;
   aiSettings?: AISettings;
 }

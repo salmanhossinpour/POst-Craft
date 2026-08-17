@@ -2,7 +2,7 @@
 
 <div align="center">
 
-
+![PostCraft Banner](https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=1200&auto=format&fit=crop)
 
 **سامانه جامع و هوشمند طراحی و ساخت پست‌های اسلایدی، کروسل (Carousel) و تصاویر شبکه‌های اجتماعی (اینستاگرام، لینکدین و توییتر)**
 
@@ -12,8 +12,7 @@
 [![Express](https://img.shields.io/badge/Express-4.21-000000?style=for-the-badge&logo=express&logoColor=white)](https://expressjs.com/)
 [![Gemini AI](https://img.shields.io/badge/Google_Gemini-2.5_Flash-8e75ff?style=for-the-badge&logo=google&logoColor=white)](https://ai.google.dev/)
 [![Database](https://img.shields.io/badge/NeDB-Embedded_NoSQL-00ed64?style=for-the-badge&logo=databricks&logoColor=white)](https://github.com/louischatriot/nedb)
-
-
+[![License](https://img.shields.io/badge/License-MIT-green.svg?style=for-the-badge)](LICENSE)
 
 [ویژگی‌های کلیدی](#-ویژگی‌های-کلیدی) •
 [پیش‌نمایش](#-پیش‌نمایش-و-دمو) •

@@ -814,15 +814,110 @@ export const SlideEditor: React.FC<SlideEditorProps> = ({
 
       {/* 7. FINAL CTA EDITOR */}
       {slide.layout === 'final_cta' && (
-        <div className="space-y-3 bg-slate-900/40 p-4 rounded-2xl border border-slate-800/80">
-          <label className="text-xs font-bold text-slate-200 block">اقدام نهایی و پیام پایانی (Call To Action):</label>
+        <div className="space-y-4 bg-slate-900/40 p-4 rounded-2xl border border-slate-800/80">
+          <label className="text-xs font-bold text-slate-200 block">دکمه‌ها و اقدام نهایی (Call To Action):</label>
+          
+          {/* CTA Buttons List */}
+          <div className="space-y-2">
+            <div className="flex items-center justify-between">
+              <label className="text-xs font-medium text-slate-400">متن دکمه‌های فراخوان عمل:</label>
+              {(slide.ctaButtons || []).length < 3 && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    const currentButtons = slide.ctaButtons || [
+                      { label: 'سیو کن برای بعد 💾', action: 'save' },
+                      { label: 'ارسال برای دوستان 🚀', action: 'share' },
+                    ];
+                    onUpdateSlide({
+                      ...slide,
+                      ctaButtons: [...currentButtons, { label: 'ارسال پیام در دایرکت 💬', action: 'dm' }],
+                    });
+                  }}
+                  className="text-[11px] font-bold text-indigo-400 hover:text-indigo-300 cursor-pointer"
+                >
+                  + افزودن دکمه جدید
+                </button>
+              )}
+            </div>
+
+            {((slide.ctaButtons && slide.ctaButtons.length > 0) ? slide.ctaButtons : [
+              { label: 'سیو کن برای بعد 💾', action: 'save' },
+              { label: 'ارسال برای دوستان 🚀', action: 'share' },
+            ]).map((btn, bIdx) => (
+              <div key={bIdx} className="flex items-center gap-2">
+                <input
+                  type="text"
+                  value={btn.label}
+                  onChange={(e) => {
+                    const currentButtons = [...(slide.ctaButtons || [
+                      { label: 'سیو کن برای بعد 💾', action: 'save' },
+                      { label: 'ارسال برای دوستان 🚀', action: 'share' },
+                    ])];
+                    currentButtons[bIdx] = { ...currentButtons[bIdx], label: e.target.value };
+                    onUpdateSlide({ ...slide, ctaButtons: currentButtons });
+                  }}
+                  placeholder={`دکمه شماره ${bIdx + 1}`}
+                  className="flex-1 bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs text-slate-100 focus:outline-none focus:border-indigo-500"
+                />
+                <button
+                  type="button"
+                  onClick={() => {
+                    const currentButtons = (slide.ctaButtons || [
+                      { label: 'سیو کن برای بعد 💾', action: 'save' },
+                      { label: 'ارسال برای دوستان 🚀', action: 'share' },
+                    ]).filter((_, i) => i !== bIdx);
+                    onUpdateSlide({ ...slide, ctaButtons: currentButtons });
+                  }}
+                  className="p-2 text-slate-500 hover:text-red-400 cursor-pointer transition-colors"
+                  title="حذف دکمه"
+                >
+                  <Trash2 className="w-3.5 h-3.5" />
+                </button>
+              </div>
+            ))}
+
+            {/* Quick Preset Buttons */}
+            <div className="flex flex-wrap gap-1.5 pt-1">
+              {[
+                'ثبت سفارش با تخفیف 🛍️',
+                'ارسال پیام در دایرکت 💬',
+                'کامنت کلمه «آموزش» 📥',
+                'ذخیره برای بعد 💾',
+                'اشتراک‌گذاری با دوستان 🚀',
+              ].map((preset, pIdx) => (
+                <button
+                  key={pIdx}
+                  type="button"
+                  onClick={() => {
+                    const currentButtons = slide.ctaButtons && slide.ctaButtons.length > 0
+                      ? [...slide.ctaButtons]
+                      : [{ label: 'سیو کن برای بعد 💾', action: 'save' }];
+                    if (currentButtons.length < 3) {
+                      onUpdateSlide({
+                        ...slide,
+                        ctaButtons: [...currentButtons, { label: preset, action: 'custom' }],
+                      });
+                    } else {
+                      currentButtons[0] = { ...currentButtons[0], label: preset };
+                      onUpdateSlide({ ...slide, ctaButtons: currentButtons });
+                    }
+                  }}
+                  className="text-[10px] px-2 py-1 rounded-lg bg-slate-800/80 hover:bg-slate-700 text-slate-300 transition-colors cursor-pointer border border-slate-700/50"
+                >
+                  + {preset}
+                </button>
+              ))}
+            </div>
+          </div>
+
           <div>
-            <label className="text-xs font-medium text-slate-400 block mb-1">یادداشت نهایی یا پیشنهاد ویژه:</label>
+            <label className="text-xs font-medium text-slate-400 block mb-1">یادداشت نهایی یا پیشنهاد ویژه / کد تخفیف:</label>
             <input
               type="text"
               value={slide.ctaNotes || ''}
               onChange={(e) => onUpdateSlide({ ...slide, ctaNotes: e.target.value })}
-              placeholder="مثال: 💬 کلمه تخفیف را کامنت کنید تا لینک برایتان ارسال شود"
+              placeholder="مثال: 🎁 کد تخفیف اختصاصی: OFF40 | ارسال رایگان"
               className="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs text-slate-100 focus:outline-none focus:border-indigo-500"
             />
           </div>
